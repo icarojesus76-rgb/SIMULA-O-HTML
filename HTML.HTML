@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFO Digital - Vídeo Marketing</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-dark: #0A0A0F;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #075E54;
+            --whatsapp-light: #128C7E;
+            --card-bg: #ECE5DD;
+            --text-white: #FFFFFF;
+            --text-muted: #667781;
+            --risk-red: #E53935;
+            --positive-green: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'DM Sans', sans-serif;
+            overflow: hidden;
+        }
+        
+        .video-container {
+            width: 100vw;
+            height: 100vh;
+            max-width: 56.25vh;
+            max-height: 100vh;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .scene.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+        }
+        
+        /* Typography */
+        .text-center { text-align: center; }
+        
+        .text-white { color: var(--text-white); }
+        
+        .text-green { color: var(--whatsapp-green); }
+        
+        .text-bold { font-weight: 700; }
+        
+        .text-lg { font-size: 1.5rem; }
+        
+        .text-xl { font-size: 2rem; }
+        
+        .text-2xl { font-size: 2.5rem; }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes typing {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 211, 102, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(37, 211, 102, 0.6); }
+        }
+        
+        @keyframes staggerFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease forwards;
+        }
+        
+        .animate-bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Scene 1 - Opening */
+        .scene-1 {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .scene-1 .text-line {
+            opacity: 0;
+        }
+        
+        .scene-1 .text-line.delay-1 {
+            animation: fadeIn 1s ease 0.5s forwards;
+        }
+        
+        .scene-1 .text-line.delay-2 {
+            animation: fadeIn 1s ease 2s forwards;
+        }
+        
+        .scene-1 .text-green {
+            color: var(--whatsapp-green);
+        }
+        
+        /* Scene 2 - Problem */
+        .scene-2 {
+            background: var(--bg-dark);
+        }
+        
+        .split-cuts {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .cut {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .cut.active {
+            display: flex;
+        }
+        
+        .cut-image {
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cut-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .cut-icon {
+            font-size: 4rem;
+        }
+        
+        .cut-description {
+            color: var(--text-white);
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        .red-glow {
+            box-shadow: inset 0 0 50px rgba(229, 57, 53, 0.3);
+        }
+        
+        /* Scene 3 - Solution */
+        .scene-3 {
+            background: linear-gradient(180deg, #0A0A0F 0%, #1a1a2e 100%);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .whatsapp-container {
+            width: 90%;
+            max-width: 320px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.8s ease 0.3s backwards;
+        }
+        
+        .whatsapp-header {
+            background: var(--whatsapp-dark);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .whatsapp-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .whatsapp-contact {
+            color: white;
+        }
+        
+        .whatsapp-contact-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .whatsapp-contact-status {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        
+        .whatsapp-messages {
+            background: #e5ddd5;
+            padding: 12px;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            animation: slideInLeft 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            background: var(--whatsapp-green);
+            color: white;
+            border-bottom-right-radius: 4px;
+            animation: slideInRight 0.5s ease forwards;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .diagnostic-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: slideUp 0.6s ease 0.5s backwards;
+            opacity: 0;
+        }
+        
+        .diagnostic-header {
+            background: var(--whatsapp-light);
+            color: white;
+            padding: 10px 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .diagnostic-row {
+            padding: 8px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .diagnostic-row:last-child {
+            border-bottom: none;
+        }
+        
+        .diagnostic-label {
+            color: #666;
+        }
+        
+        .diagnostic-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .diagnostic-value.negative {
+            color: var(--risk-red);
+        }
+        
+        .risk-section {
+            background: #ffebee;
+            padding: 10px 14px;
+        }
+        
+        .risk-title {
+            color: var(--risk-red);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+        }
+        
+        .risk-text {
+            font-size: 0.85rem;
+            color: #333;
+        }
+        
+        .solution-section {
+            background: #e8f5e9;
+            padding: 10px 14px;
+        }
+        
+        .solution-title {
+            color: var(--positive-green);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+        }
+        
+        .solution-text {
+            font-size: 0.85rem;
+            color: #333;
+        }
+        
+        /* Scene 4 - Interaction */
+        .scene-4 {
+            background: linear-gradient(180deg, #0A0A0F 0%, #1a1a2e 100%);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .cashflow-demo {
+            width: 90%;
+            max-width: 320px;
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .cashflow-header {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cashflow-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+        }
+        
+        .cashflow-row:last-child {
+            border-bottom: none;
+        }
+        
+        .cashflow-label {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .cashflow-value {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .cashflow-value.positive {
+            color: var(--whatsapp-green);
+        }
+        
+        .cashflow-value.negative {
+            color: var(--risk-red);
+        }
+        
+        .uploading-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 0.85rem;
+            padding: 12px;
+            background: rgba(37, 211, 102, 0.1);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .uploading-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .uploading-progress {
+            height: 100%;
+            background: var(--whatsapp-green);
+            width: 0%;
+            animation: uploadProgress 2s ease forwards;
+        }
+        
+        @keyframes uploadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .message-file {
+            background: #2a2a4a;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .file-icon {
+            font-size: 1.5rem;
+        }
+        
+        .file-info {
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .file-name {
+            font-weight: 500;
+        }
+        
+        .file-size {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.7rem;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            width: fit-content;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        .emoji-reaction {
+            font-size: 3rem;
+            animation: bounceIn 0.5s ease forwards;
+        }
+        
+        .hands-phone {
+            position: absolute;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            animation: slideUp 1s ease 1s forwards;
+        }
+        
+        .hands-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .hand {
+            width: 60px;
+            height: 120px;
+            background: linear-gradient(180deg, #e0c9a6 0%, #c9a67a 100%);
+            border-radius: 30px 30px 20px 20px;
+            position: relative;
+        }
+        
+        .phone-mockup {
+            width: 140px;
+            height: 280px;
+            background: #1a1a2e;
+            border-radius: 24px;
+            padding: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #e5ddd5;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        
+        /* Scene 5 - Closer */
+        .scene-5 {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .closer-text {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .closer-line {
+            opacity: 0;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .closer-line.line-1 { animation: staggerFadeIn 0.8s ease 0.5s forwards; }
+        .closer-line.line-2 { animation: staggerFadeIn 0.8s ease 1s forwards; }
+        .closer-line.line-3 { animation: staggerFadeIn 0.8s ease 1.5s forwards; color: var(--whatsapp-green); font-weight: 700; font-size: 1.5rem; }
+        
+        .logo-container {
+            opacity: 0;
+            animation: fadeIn 1s ease 2.5s forwards;
+            text-align: center;
+        }
+        
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -1px;
+        }
+        
+        .logo-tagline {
+            color: var(--whatsapp-green);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Scene 6 - CTA */
+        .scene-6 {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .cta-button {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            animation: glow 2s infinite;
+            opacity: 0;
+            animation: bounceIn 0.6s ease 0.5s forwards, glow 2s infinite 1.1s;
+        }
+        
+        .cta-subtext {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1.5s forwards;
+        }
+        
+        /* Voiceover Text */
+        .voiceover-text {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 80%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .voiceover-text.visible {
+            opacity: 1;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--whatsapp-green);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        /* Control buttons */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Start overlay */
+        .start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .start-overlay.hidden {
+            display: none;
+        }
+        
+        .start-btn {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .start-text {
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <!-- Scene 1: Opening -->
+        <div class="scene scene-1 active" id="scene-1">
+            <div class="text-line delay-1" style="font-size: 1.4rem; color: white; text-align: center; margin-bottom: 1rem;">
+                PME'S não quebram<br>por falta de vendas.
+            </div>
+            <div class="text-line delay-2" style="font-size: 1.6rem; color: var(--whatsapp-green); font-weight: 700; text-align: center;">
+                Elas quebram por decisões<br>erradas de caixa.
+            </div>
+            <div class="voiceover-text" id="vo-1">
+                Todo dono de PME já viveu isso. Sem saber se o caixa fecha.
+            </div>
+        </div>
+        
+        <!-- Scene 2: Problem -->
+        <div class="scene scene-2" id="scene-2">
+            <div class="split-cuts">
+                <div class="cut" id="cut-1">
+                    <div class="cut-image">
+                        <span class="cut-icon">😰</span>
+                    </div>
+                    <p class="cut-description">Homem estressado olhando planilha à noite</p>
+                </div>
+                <div class="cut" id="cut-2">
+                    <div class="cut-image">
+                        <span class="cut-icon">🔢</span>
+                    </div>
+                    <p class="cut-description">Mãos digitando freneticamente na calculadora</p>
+                </div>
+                <div class="cut" id="cut-3">
+                    <div class="cut-image red-glow">
+                        <span class="cut-icon">📱</span>
+                    </div>
+                    <p class="cut-description">Saldo negativo no aplicativo do banco</p>
+                </div>
+            </div>
+            <div class="voiceover-text" id="vo-2">
+                Todo dono de PME já viveu isso. Sem saber se o caixa fecha.
+            </div>
+        </div>
+        
+        <!-- Scene 3: Solution -->
+        <div class="scene scene-3" id="scene-3">
+            <div class="whatsapp-container">
+                <div class="whatsapp-header">
+                    <div class="whatsapp-avatar">🤖</div>
+                    <div class="whatsapp-contact">
+                        <div class="whatsapp-contact-name">CFO Digital</div>
+                        <div class="whatsapp-contact-status">online</div>
+                    </div>
+                </div>
+                <div class="whatsapp-messages">
+                    <div class="message received" style="animation-delay: 0.2s; opacity: 0;">
+                        Olá! Sou seu CFO digital. Recebi os dados da Construmais.
+                    </div>
+                    <div class="diagnostic-card" style="animation-delay: 0.5s; opacity: 0;">
+                        <div class="diagnostic-header">
+                            <span>📊 Diagnóstico Semanal</span>
+                            <span>Construmais · Seg, 10 mar</span>
+                        </div>
+                        <div class="diagnostic-row">
+                            <span class="diagnostic-label">💰 Caixa atual:</span>
+                            <span class="diagnostic-value">R$ 18.420</span>
+                        </div>
+                        <div class="diagnostic-row">
+                            <span class="diagnostic-label">⏱️ Runway:</span>
+                            <span class="diagnostic-value">23 dias</span>
+                        </div>
+                        <div class="diagnostic-row">
+                            <span class="diagnostic-label">📉 Vs semana passada:</span>
+                            <span class="diagnostic-value negative">▼23%</span>
+                        </div>
+                        <div class="risk-section">
+                            <div class="risk-title">⚠️ RISCO</div>
+                            <div class="risk-text">Folha dia 10 (R$14.200) consome 77% do caixa</div>
+                        </div>
+                        <div class="solution-section">
+                            <div class="solution-title">✅ RECOMENDAÇÃO</div>
+                            <div class="solution-text">Antecipe NF 847 (R$12.000)<br>Liga hoje pro fornecedor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="voiceover-text" id="vo-3">
+                E se você tivesse um CFO te avisando toda segunda-feira?
+            </div>
+        </div>
+        
+        <!-- Scene 4: Interaction -->
+        <div class="scene scene-4" id="scene-4">
+            <div class="whatsapp-container">
+                <div class="whatsapp-header">
+                    <div class="whatsapp-avatar">🤖</div>
+                    <div class="whatsapp-contact">
+                        <div class="whatsapp-contact-name">CFO Digital</div>
+                        <div class="whatsapp-contact-status">online</div>
+                    </div>
+                </div>
+                <div class="whatsapp-messages" id="whatsapp-messages-4">
+                    <!-- Messages will be inserted by JS -->
+                </div>
+            </div>
+            <div class="hands-phone">
+                <div class="hands-container">
+                    <div class="hand"></div>
+                    <div class="phone-mockup">
+                        <div class="phone-screen"></div>
+                    </div>
+                    <div class="hand"></div>
+                </div>
+            </div>
+            <div class="voiceover-text" id="vo-4">
+                Decisão tomada. Em menos de 4 minutos.
+            </div>
+        </div>
+        
+        <!-- Scene 5: Closer -->
+        <div class="scene scene-5" id="scene-5">
+            <div class="closer-text">
+                <div class="closer-line line-1">Diagnóstico semanal automático.</div>
+                <div class="closer-line line-2">Alertas de risco antes que virem problema.</div>
+                <div class="closer-line line-3">Decisões claras. Não relatórios.</div>
+            </div>
+            <div class="logo-container">
+                <div class="logo-text">CFO Digital</div>
+                <div class="logo-tagline">Seu negócio merece um CFO de verdade.</div>
+            </div>
+        </div>
+        
+        <!-- Scene 6: CTA -->
+        <div class="scene scene-6" id="scene-6">
+            <button class="cta-button">💬 Ativar pelo WhatsApp</button>
+            <p class="cta-subtext">Gratis por 14 dias · Cancela quando quiser</p>
+        </div>
+        
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    
+    <!-- Start Overlay -->
+    <div class="start-overlay" id="start-overlay">
+        <button class="start-btn" onclick="startVideo()">▶ Assistir Video</button>
+        <p class="start-text">CFO Digital - 60 segundos</p>
+    </div>
+    
+    <!-- Control buttons -->
+    <div class="controls">
+        <button class="control-btn" onclick="restartVideo()">↺ Reiniciar</button>
+        <button class="control-btn" onclick="togglePlay()">⏸ Pausar</button>
+    </div>
+    
+    <script>
+        // Video timeline configuration (in milliseconds)
+        const timeline = {
+            scene1: { start: 0, end: 8000 },
+            scene2: { start: 8000, end: 16000 },
+            scene3: { start: 16000, end: 24000 },
+            scene4: { start: 24000, end: 45000 },
+            scene5: { start: 40000, end: 52000 },
+            scene6: { start: 52000, end: 60000 }
+        };
+        
+        let currentTime = 0;
+        let isPlaying = false;
+        let animationFrame;
+        let sceneTimeout;
+        
+        // Audio context for background music
+        let audioContext = null;
+        let bgMusicGain = null;
+        let isMuted = false;
+        
+        // Initialize audio context
+        function initAudio() {
+            if (audioContext) return;
+            
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            bgMusicGain = audioContext.createGain();
+            bgMusicGain.connect(audioContext.destination);
+            bgMusicGain.gain.value = 0.3;
+        }
+        
+        // Create lo-fi beat using Web Audio API
+        function playLoFiBeat() {
+            if (!audioContext) initAudio();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            const bpm = 80;
+            const beatDuration = 60 / bpm;
+            const videoDuration = 65000;
+            let beatCount = 0;
+            
+            function playBeat() {
+                if (!isPlaying || currentTime >= videoDuration) return;
+                
+                const osc = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                // Lo-fi warm bass sound
+                osc.type = 'sine';
+                osc.frequency.value = 55 + (beatCount % 4) * 5;
+                
+                gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + beatDuration * 0.8);
+                
+                osc.connect(gainNode);
+                gainNode.connect(bgMusicGain);
+                
+                osc.start();
+                osc.stop(audioContext.currentTime + beatDuration * 0.8);
+                
+                // Add subtle hi-hat on off-beats
+                if (beatCount % 2 === 1) {
+                    const noise = audioContext.createOscillator();
+                    const noiseGain = audioContext.createGain();
+                    noise.type = 'square';
+                    noise.frequency.value = 8000;
+                    noiseGain.gain.setValueAtTime(0.02, audioContext.currentTime);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.05);
+                    noise.connect(noiseGain);
+                    noiseGain.connect(bgMusicGain);
+                    noise.start();
+                    noise.stop(audioContext.currentTime + 0.05);
+                }
+                
+                beatCount++;
+                
+                // Schedule next beat
+                setTimeout(playBeat, beatDuration * 1000);
+            }
+            
+            playBeat();
+        }
+        
+        // Play WhatsApp notification sound
+        function playNotificationSound() {
+            if (!audioContext) initAudio();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            const osc = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioContext.currentTime);
+            osc.frequency.setValueAtTime(600, audioContext.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.3);
+        }
+        
+        // Play typing sound
+        function playTypingSound() {
+            if (!audioContext) initAudio();
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            
+            const osc = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.value = 200;
+            
+            gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.05);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.05);
+        }
+        
+        // Scene management
+        function showScene(sceneId, duration) {
+            // Hide all scenes
+            document.querySelectorAll('.scene').forEach(scene => {
+                scene.classList.remove('active');
+            });
+            
+            // Show the target scene
+            const scene = document.getElementById(sceneId);
+            scene.classList.add('active');
+            
+            // Run scene-specific logic
+            if (sceneId === 'scene-2') {
+                runScene2();
+            } else if (sceneId === 'scene-3') {
+                initScene3Messages();
+            } else if (sceneId === 'scene-4') {
+                runScene4();
+            }
+            
+            // Hide after duration
+            if (duration) {
+                clearTimeout(sceneTimeout);
+                sceneTimeout = setTimeout(() => {
+                    const elapsed = currentTime;
+                    if (elapsed < 60000) {
+                        playNextScene(elapsed);
+                    }
+                }, duration);
+            }
+        }
+        
+        // Scene 2 - Problem cuts
+        function runScene2() {
+            const cuts = ['cut-1', 'cut-2', 'cut-3'];
+            let cutIndex = 0;
+            
+            // Show voiceover
+            showVoiceover('vo-2', 1000);
+            
+            // Rotate cuts every 2 seconds
+            const cutInterval = setInterval(() => {
+                cuts.forEach((cut, i) => {
+                    document.getElementById(cut).classList.toggle('active', i === cutIndex);
+                });
+                cutIndex = (cutIndex + 1) % cuts.length;
+            }, 2000);
+            
+            // Store interval to clear it later
+            window.scene2Interval = cutInterval;
+        }
+        
+        // Scene 3 - Solution messages with sounds
+        function initScene3Messages() {
+            const messages = document.querySelectorAll('#scene-3 .message, #scene-3 .diagnostic-card');
+            let delay = 500;
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    msg.style.opacity = '1';
+                    playNotificationSound();
+                }, delay);
+                delay += 2000;
+            });
+        }
+        
+        // Scene 4 - Interaction
+        function runScene4() {
+            const messagesContainer = document.getElementById('whatsapp-messages-4');
+            messagesContainer.innerHTML = '';
+            
+            // Show voiceover
+            showVoiceover('vo-4', 500);
+            
+            // Realistic cash flow demonstration sequence
+            const messages = [
+                { type: 'received', text: 'Olá! Vou fazer uma análise do seu fluxo de caixa. Me envia os dados?', delay: 0 },
+                { type: 'sent', text: 'Pode analisar. Segue:', delay: 2000 },
+                { 
+                    type: 'upload', 
+                    fileName: 'fluxo_caixa_fevereiro.xlsx',
+                    fileSize: '245 KB',
+                    delay: 3500 
+                },
+                { type: 'typing', delay: 5500 },
+                { type: 'received', text: '📊 Analisei seu fluxo de caixa! Encontrei alguns pontos de atenção:', delay: 6500 },
+                { type: 'cashflow', delay: 7500 },
+                { type: 'received', text: '⚠️ Seu caixa está muito apertado. Você tem R$ 18.420, mas R$ 14.200 sai em 8 dias só com folha de pagamento.', delay: 10500 },
+                { type: 'sent', text: 'E o que eu faço?', delay: 12500 },
+                { type: 'received', text: '🔍 Tenho 2 opções:\n\n1) Antecipar a NF 847 do cliente Construplus (R$ 12.000)\n\n2) Renegociar 2 fornecedores (R$ 8.000 em 30 dias)\n\nQual prefere?', delay: 14500 },
+                { type: 'sent', text: 'Vamos tentar a opção 1', delay: 17500 },
+                { type: 'received', text: '📞 Perfeito! Vou conectar com o Fernando da Construplus. Ligando agora...', delay: 19000 },
+                { type: 'received', text: '✅ Confirmado! NF antecipada em 48h. Você recebe R$ 11.400 (desconto de 5%).\n\nSeu caixa passa a ter R$ 29.820 com folga de 18 dias! 🎉', delay: 22000 },
+                { type: 'received', emoji: '😮🙏', delay: 26000 }
+            ];
+            
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    // Play notification sound for received messages
+                    if (msg.type === 'received' || msg.type === 'cashflow' || msg.type === 'upload') {
+                        playNotificationSound();
+                    }
+                    // Play typing sound for sent messages
+                    if (msg.type === 'sent') {
+                        playTypingSound();
+                    }
+                    
+                    if (msg.type === 'typing') {
+                        const typing = document.createElement('div');
+                        typing.className = 'typing-indicator';
+                        typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+                        messagesContainer.appendChild(typing);
+                    } else if (msg.type === 'upload') {
+                        const upload = document.createElement('div');
+                        upload.className = 'message-file';
+                        upload.innerHTML = `
+                            <span class="file-icon">📄</span>
+                            <div class="file-info">
+                                <div class="file-name">${msg.fileName}</div>
+                                <div class="file-size">${msg.fileSize}</div>
+                            </div>
+                        `;
+                        messagesContainer.appendChild(upload);
+                        
+                        // Add uploading indicator
+                        const uploading = document.createElement('div');
+                        uploading.className = 'uploading-indicator';
+                        uploading.innerHTML = `
+                            <span>📤 Enviando...</span>
+                            <div class="uploading-bar">
+                                <div class="uploading-progress"></div>
+                            </div>
+                        `;
+                        messagesContainer.appendChild(uploading);
+                    } else if (msg.type === 'cashflow') {
+                        const cashflow = document.createElement('div');
+                        cashflow.className = 'diagnostic-card';
+                        cashflow.style.animation = 'slideUp 0.5s ease forwards';
+                        cashflow.innerHTML = `
+                            <div class="diagnostic-header" style="background: #1a1a2e;">
+                                <span>💰 Fluxo de Caixa</span>
+                                <span style="font-size: 0.7rem; opacity: 0.7;">Fev/2025</span>
+                            </div>
+                            <div class="diagnostic-row">
+                                <span class="diagnostic-label">Receitas Recebidas:</span>
+                                <span class="diagnostic-value positive">R$ 45.200</span>
+                            </div>
+                            <div class="diagnostic-row">
+                                <span class="diagnostic-label">Despesas Fixas:</span>
+                                <span class="diagnostic-value negative">R$ 28.400</span>
+                            </div>
+                            <div class="diagnostic-row">
+                                <span class="diagnostic-label">Contas a Pagar:</span>
+                                <span class="diagnostic-value negative">R$ 22.180</span>
+                            </div>
+                            <div class="diagnostic-row" style="background: #f5f5f5;">
+                                <span class="diagnostic-label" style="font-weight: 600;">Saldo Final:</span>
+                                <span class="diagnostic-value negative" style="font-weight: 700;">R$ -5.380</span>
+                            </div>
+                        `;
+                        messagesContainer.appendChild(cashflow);
+                    } else if (msg.emoji) {
+                        const emoji = document.createElement('div');
+                        emoji.className = 'emoji-reaction';
+                        emoji.textContent = msg.emoji;
+                        messagesContainer.appendChild(emoji);
+                    } else {
+                        const message = document.createElement('div');
+                        message.className = `message ${msg.type}`;
+                        message.style.whiteSpace = 'pre-line';
+                        message.textContent = msg.text;
+                        message.style.opacity = '1';
+                        messagesContainer.appendChild(message);
+                        
+                        // Scroll to bottom
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }
+                }, msg.delay);
+            });
+        }
+        
+        // Voiceover display
+        function showVoiceover(elementId, delay) {
+            setTimeout(() => {
+                document.querySelectorAll('.voiceover-text').forEach(el => {
+                    el.classList.remove('visible');
+                });
+                const vo = document.getElementById(elementId);
+                if (vo) {
+                    vo.classList.add('visible');
+                }
+            }, delay);
+        }
+        
+        // Play next scene based on current time
+        function playNextScene(startTime) {
+            if (startTime >= 52000) {
+                showScene('scene-6', 8000);
+            } else if (startTime >= 45000) {
+                showScene('scene-5', 7000);
+            } else if (startTime >= 24000) {
+                showScene('scene-4', 21000);
+            } else if (startTime >= 16000) {
+                showScene('scene-3', 8000);
+                // Play notification sound when entering scene 3
+                setTimeout(() => playNotificationSound(), 500);
+            } else if (startTime >= 8000) {
+                showScene('scene-2', 8000);
+            } else {
+                showScene('scene-1', 8000);
+            }
+        }
+        
+        // Progress bar update
+        function updateProgress() {
+            if (!isPlaying) return;
+            
+            currentTime += 100;
+            const videoDuration = 65000; // 65 seconds total
+            const progress = (currentTime / videoDuration) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            if (currentTime >= videoDuration) {
+                stopVideo();
+                return;
+            }
+            
+            animationFrame = setTimeout(updateProgress, 100);
+        }
+        
+        // Start video
+        function startVideo() {
+            document.getElementById('start-overlay').classList.add('hidden');
+            isPlaying = true;
+            currentTime = 0;
+            
+            // Start background music
+            initAudio();
+            playLoFiBeat();
+            
+            showScene('scene-1', 8000);
+            updateProgress();
+            
+            // Show voiceovers at appropriate times
+            setTimeout(() => showVoiceover('vo-1', 500), 1000);
+            setTimeout(() => showVoiceover('vo-3', 500), 17000);
+        }
+        
+        // Stop video
+        function stopVideo() {
+            isPlaying = false;
+            clearTimeout(animationFrame);
+            clearInterval(window.scene2Interval);
+        }
+        
+        // Restart video
+        function restartVideo() {
+            stopVideo();
+            currentTime = 0;
+            document.getElementById('progress-bar').style.width = '0%';
+            showScene('scene-1', 8000);
+            isPlaying = true;
+            updateProgress();
+        }
+        
+        // Toggle play/pause
+        function togglePlay() {
+            if (isPlaying) {
+                stopVideo();
+                document.querySelector('.control-btn:last-child').textContent = '▶ Play';
+            } else {
+                isPlaying = true;
+                document.querySelector('.control-btn:last-child').textContent = '⏸ Pausar';
+                updateProgress();
+            }
+        }
+    </script>
+</body>
+</html>
